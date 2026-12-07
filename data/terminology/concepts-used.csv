@@ -1,0 +1,30 @@
+system,code,display,used_in,note
+http://snomed.info/sct,385093006,Community acquired pneumonia,Condition.code,Clinical finding hierarchy; maps to ICD-10-GM J18.9
+http://snomed.info/sct,38341003,Hypertensive disorder,Condition.code,Clinical finding hierarchy; maps to ICD-10-GM I10.90
+http://snomed.info/sct,44054006,Diabetes mellitus type 2,Condition.code,Clinical finding hierarchy; maps to ICD-10-GM E11.90
+http://snomed.info/sct,6736007,Moderate,Condition.severity,Qualifier value hierarchy
+http://snomed.info/sct,39607008,Lung structure,Condition.bodySite,Body structure hierarchy
+http://snomed.info/sct,51185008,Thoracic structure,Procedure.bodySite,Body structure hierarchy
+http://snomed.info/sct,764146007,Penicillin,AllergyIntolerance.code,Substance hierarchy
+http://snomed.info/sct,126485001,Urticaria,AllergyIntolerance.reaction.manifestation,Clinical finding hierarchy
+http://snomed.info/sct,399208008,Plain chest X-ray,Procedure.code,Procedure hierarchy
+http://snomed.info/sct,26643006,Oral route,MedicationRequest.dosageInstruction.route,Qualifier value hierarchy
+http://fhir.de/CodeSystem/bfarm/icd-10-gm,J18.9,"Pneumonie, nicht näher bezeichnet",Condition.code,German billing/statistics classification (BfArM)
+http://fhir.de/CodeSystem/bfarm/icd-10-gm,I10.90,"Essentielle Hypertonie, nicht näher bezeichnet: Ohne Angabe einer hypertensiven Krise",Condition.code,
+http://fhir.de/CodeSystem/bfarm/icd-10-gm,E11.90,"Diabetes mellitus, Typ 2: Ohne Komplikationen: Nicht als entgleist bezeichnet",Condition.code,
+http://fhir.de/CodeSystem/bfarm/atc,J01MA14,Moxifloxacin,MedicationRequest.medicationCodeableConcept,ATC classification (German edition by BfArM)
+http://fhir.de/CodeSystem/bfarm/atc,A10BA02,Metformin,MedicationRequest.medicationCodeableConcept,
+http://loinc.org,8310-5,Body temperature,Observation.code,Vital sign
+http://loinc.org,8867-4,Heart rate,Observation.code,Vital sign
+http://loinc.org,9279-1,Respiratory rate,Observation.code,Vital sign
+http://loinc.org,59408-5,Oxygen saturation in Arterial blood by Pulse oximetry,Observation.code,Vital sign
+http://loinc.org,85354-9,Blood pressure panel with all children optional,Observation.code,Panel with components 8480-6 and 8462-4
+http://loinc.org,8480-6,Systolic blood pressure,Observation.component.code,
+http://loinc.org,8462-4,Diastolic blood pressure,Observation.component.code,
+http://loinc.org,29463-7,Body weight,Observation.code,Vital sign
+http://loinc.org,8302-2,Body height,Observation.code,Vital sign
+http://loinc.org,39156-5,Body mass index (BMI) [Ratio],Observation.code,Vital sign; derivedFrom weight and height
+http://loinc.org,1988-5,C reactive protein [Mass/volume] in Serum or Plasma,Observation.code,Laboratory
+http://loinc.org,6690-2,Leukocytes [#/volume] in Blood by Automated count,Observation.code,Laboratory
+http://loinc.org,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,Observation.code,Laboratory
+http://loinc.org,1558-6,Fasting glucose [Mass/volume] in Serum or Plasma,Observation.code,Laboratory

@@ -1,0 +1,24 @@
+# Terminology release files (SNOMED CT RF2, LOINC tables, ...) are licensed
+# and must never be committed to a public repository.
+terminology-releases/
+*.zip
+
+# Tools downloaded locally
+validator_cli.jar
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env

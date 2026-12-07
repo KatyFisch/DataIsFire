@@ -1,0 +1,64 @@
+# FHIR search examples against the local HAPI server.
+#
+# Run these with the VS Code extension "REST Client" (humao.rest-client):
+# open this file and click "Send Request" above any request.
+# Start the server and load the data first - see the main README.
+
+@base = http://localhost:8080/fhir
+@accept = application/fhir+json
+
+### 1. What can this server do? (CapabilityStatement)
+GET {{base}}/metadata
+Accept: {{accept}}
+
+### 2. Read one resource by its logical id
+GET {{base}}/Patient/pat-001
+Accept: {{accept}}
+
+### 3. Search patients by family name
+GET {{base}}/Patient?family=Mustermann
+Accept: {{accept}}
+
+### 4. Search by business identifier (system|value)
+GET {{base}}/Patient?identifier=https://klinikum-musterstadt.example/sid/patient-mrn|MRN-0000001
+Accept: {{accept}}
+
+### 5. All conditions with a given SNOMED CT code (token search: system|code)
+GET {{base}}/Condition?code=http://snomed.info/sct|44054006
+Accept: {{accept}}
+
+### 6. Same condition, found via its ICD-10-GM code instead
+GET {{base}}/Condition?code=http://fhir.de/CodeSystem/bfarm/icd-10-gm|E11.90
+Accept: {{accept}}
+
+### 7. All vital signs of one patient, newest first
+GET {{base}}/Observation?subject=Patient/pat-001&category=vital-signs&_sort=-date
+Accept: {{accept}}
+
+### 8. Lab values above a threshold: CRP > 100 mg/L
+GET {{base}}/Observation?code=http://loinc.org|1988-5&value-quantity=gt100|http://unitsofmeasure.org|mg/L
+Accept: {{accept}}
+
+### 9. Chained search: conditions of patients whose family name is Mustermann
+GET {{base}}/Condition?subject:Patient.family=Mustermann
+Accept: {{accept}}
+
+### 10. Reverse include: a patient together with all their allergies
+GET {{base}}/Patient?_id=pat-001&_revinclude=AllergyIntolerance:patient
+Accept: {{accept}}
+
+### 11. Include: encounters plus the conditions they reference as diagnoses
+GET {{base}}/Encounter?subject=Patient/pat-001&_include=Encounter:diagnosis
+Accept: {{accept}}
+
+### 12. Everything about one patient in one Bundle (Patient/$everything operation)
+GET {{base}}/Patient/pat-001/$everything
+Accept: {{accept}}
+
+### 13. Count only, no resources (_summary=count)
+GET {{base}}/Observation?category=laboratory&_summary=count
+Accept: {{accept}}
+
+### 14. Version history of a resource (every PUT creates a new version)
+GET {{base}}/Patient/pat-001/_history
+Accept: {{accept}}

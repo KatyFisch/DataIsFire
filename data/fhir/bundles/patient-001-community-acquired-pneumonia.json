@@ -1,0 +1,868 @@
+{
+  "resourceType": "Bundle",
+  "id": "bundle-patient-001",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://github.com/KatyFisch/DataIsFire/tags",
+        "code": "synthetic",
+        "display": "Synthetic test data - not a real person"
+      }
+    ]
+  },
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:0b6f2a1e-3c4d-4e5f-8a9b-1c2d3e4f5a01",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-klinikum-musterstadt",
+        "identifier": [
+          {
+            "system": "https://klinikum-musterstadt.example/sid/organization",
+            "value": "KMS-001"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ]
+          }
+        ],
+        "name": "Klinikum Musterstadt",
+        "address": [
+          {
+            "line": ["Krankenhausweg 1"],
+            "city": "Musterstadt",
+            "postalCode": "12345",
+            "country": "DE"
+          }
+        ]
+      },
+      "request": { "method": "PUT", "url": "Organization/org-klinikum-musterstadt" }
+    },
+    {
+      "fullUrl": "urn:uuid:0b6f2a1e-3c4d-4e5f-8a9b-1c2d3e4f5a02",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "prac-anna-beispiel",
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Beispiel",
+            "given": ["Anna"],
+            "prefix": ["Dr. med."]
+          }
+        ],
+        "gender": "female"
+      },
+      "request": { "method": "PUT", "url": "Practitioner/prac-anna-beispiel" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat-001",
+        "identifier": [
+          {
+            "use": "usual",
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://klinikum-musterstadt.example/sid/patient-mrn",
+            "value": "MRN-0000001"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Mustermann",
+            "given": ["Erika"]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1958-08-12",
+        "address": [
+          {
+            "use": "home",
+            "line": ["Musterstraße 1"],
+            "city": "Musterstadt",
+            "postalCode": "12345",
+            "country": "DE"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "de",
+                  "display": "German"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "managingOrganization": {
+          "reference": "urn:uuid:0b6f2a1e-3c4d-4e5f-8a9b-1c2d3e4f5a01",
+          "display": "Klinikum Musterstadt"
+        }
+      },
+      "request": { "method": "PUT", "url": "Patient/pat-001" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-001",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001",
+          "display": "Erika Mustermann"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "urn:uuid:0b6f2a1e-3c4d-4e5f-8a9b-1c2d3e4f5a02",
+              "display": "Dr. med. Anna Beispiel"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-11-02T09:15:00+01:00",
+          "end": "2026-11-07T11:00:00+01:00"
+        },
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000003",
+              "display": "Community acquired pneumonia"
+            },
+            "use": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+                  "code": "AD",
+                  "display": "Admission diagnosis"
+                }
+              ]
+            },
+            "rank": 1
+          },
+          {
+            "condition": {
+              "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000004",
+              "display": "Hypertensive disorder"
+            },
+            "use": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+                  "code": "CM",
+                  "display": "Comorbidity diagnosis"
+                }
+              ]
+            },
+            "rank": 2
+          }
+        ],
+        "serviceProvider": {
+          "reference": "urn:uuid:0b6f2a1e-3c4d-4e5f-8a9b-1c2d3e4f5a01",
+          "display": "Klinikum Musterstadt"
+        }
+      },
+      "request": { "method": "PUT", "url": "Encounter/enc-001" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000003",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-001-pneumonia",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "resolved",
+              "display": "Resolved"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "severity": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "6736007",
+              "display": "Moderate"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "385093006",
+              "display": "Community acquired pneumonia"
+            },
+            {
+              "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+              "version": "2026",
+              "code": "J18.9",
+              "display": "Pneumonie, nicht näher bezeichnet"
+            }
+          ],
+          "text": "Ambulant erworbene Pneumonie"
+        },
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "39607008",
+                "display": "Lung structure"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001",
+          "display": "Erika Mustermann"
+        },
+        "encounter": {
+          "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002"
+        },
+        "onsetDateTime": "2026-10-30",
+        "abatementDateTime": "2026-11-07",
+        "recordedDate": "2026-11-02T10:30:00+01:00",
+        "recorder": {
+          "reference": "urn:uuid:0b6f2a1e-3c4d-4e5f-8a9b-1c2d3e4f5a02",
+          "display": "Dr. med. Anna Beispiel"
+        }
+      },
+      "request": { "method": "PUT", "url": "Condition/cond-001-pneumonia" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000004",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-001-hypertension",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item",
+                "display": "Problem List Item"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "38341003",
+              "display": "Hypertensive disorder"
+            },
+            {
+              "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+              "version": "2026",
+              "code": "I10.90",
+              "display": "Essentielle Hypertonie, nicht näher bezeichnet: Ohne Angabe einer hypertensiven Krise"
+            }
+          ],
+          "text": "Arterielle Hypertonie"
+        },
+        "subject": {
+          "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001",
+          "display": "Erika Mustermann"
+        },
+        "onsetDateTime": "2015",
+        "recordedDate": "2026-11-02T10:30:00+01:00"
+      },
+      "request": { "method": "PUT", "url": "Condition/cond-001-hypertension" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000005",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "allergy-001-penicillin",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": ["medication"],
+        "criticality": "high",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "764146007",
+              "display": "Penicillin"
+            }
+          ],
+          "text": "Penicillin"
+        },
+        "patient": {
+          "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001",
+          "display": "Erika Mustermann"
+        },
+        "recordedDate": "2026-11-02T09:40:00+01:00",
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "126485001",
+                    "display": "Urticaria"
+                  }
+                ],
+                "text": "Urtikaria"
+              }
+            ],
+            "severity": "moderate"
+          }
+        ]
+      },
+      "request": { "method": "PUT", "url": "AllergyIntolerance/allergy-001-penicillin" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000006",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-001-temperature",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Körpertemperatur"
+        },
+        "subject": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001" },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "effectiveDateTime": "2026-11-02T09:30:00+01:00",
+        "valueQuantity": {
+          "value": 38.9,
+          "unit": "°C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      },
+      "request": { "method": "PUT", "url": "Observation/obs-001-temperature" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000007",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-001-heart-rate",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Herzfrequenz"
+        },
+        "subject": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001" },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "effectiveDateTime": "2026-11-02T09:30:00+01:00",
+        "valueQuantity": {
+          "value": 104,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      },
+      "request": { "method": "PUT", "url": "Observation/obs-001-heart-rate" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000008",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-001-respiratory-rate",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ],
+          "text": "Atemfrequenz"
+        },
+        "subject": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001" },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "effectiveDateTime": "2026-11-02T09:30:00+01:00",
+        "valueQuantity": {
+          "value": 24,
+          "unit": "breaths/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      },
+      "request": { "method": "PUT", "url": "Observation/obs-001-respiratory-rate" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000009",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-001-spo2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ],
+          "text": "Sauerstoffsättigung (SpO2)"
+        },
+        "subject": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001" },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "effectiveDateTime": "2026-11-02T09:30:00+01:00",
+        "valueQuantity": {
+          "value": 91,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "request": { "method": "PUT", "url": "Observation/obs-001-spo2" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000010",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-001-blood-pressure",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blutdruck"
+        },
+        "subject": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001" },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "effectiveDateTime": "2026-11-02T09:30:00+01:00",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 135,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 85,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      },
+      "request": { "method": "PUT", "url": "Observation/obs-001-blood-pressure" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000011",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-001-crp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "1988-5",
+              "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "CRP"
+        },
+        "subject": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001" },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "effectiveDateTime": "2026-11-02T10:05:00+01:00",
+        "valueQuantity": {
+          "value": 142,
+          "unit": "mg/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "high": {
+              "value": 5,
+              "unit": "mg/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/L"
+            }
+          }
+        ]
+      },
+      "request": { "method": "PUT", "url": "Observation/obs-001-crp" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000012",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-001-leukocytes",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "6690-2",
+              "display": "Leukocytes [#/volume] in Blood by Automated count"
+            }
+          ],
+          "text": "Leukozyten"
+        },
+        "subject": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001" },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "effectiveDateTime": "2026-11-02T10:05:00+01:00",
+        "valueQuantity": {
+          "value": 14.2,
+          "unit": "10^3/µL",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*3/uL"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 4.0,
+              "unit": "10^3/µL",
+              "system": "http://unitsofmeasure.org",
+              "code": "10*3/uL"
+            },
+            "high": {
+              "value": 10.0,
+              "unit": "10^3/µL",
+              "system": "http://unitsofmeasure.org",
+              "code": "10*3/uL"
+            }
+          }
+        ]
+      },
+      "request": { "method": "PUT", "url": "Observation/obs-001-leukocytes" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000013",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "proc-001-chest-xray",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "399208008",
+              "display": "Plain chest X-ray"
+            }
+          ],
+          "text": "Röntgen Thorax"
+        },
+        "subject": {
+          "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001",
+          "display": "Erika Mustermann"
+        },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "performedDateTime": "2026-11-02T10:45:00+01:00",
+        "reasonReference": [
+          { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000003" }
+        ],
+        "bodySite": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "51185008",
+                "display": "Thoracic structure"
+              }
+            ]
+          }
+        ]
+      },
+      "request": { "method": "PUT", "url": "Procedure/proc-001-chest-xray" }
+    },
+    {
+      "fullUrl": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000014",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "medreq-001-moxifloxacin",
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://fhir.de/CodeSystem/bfarm/atc",
+              "code": "J01MA14",
+              "display": "Moxifloxacin"
+            }
+          ],
+          "text": "Moxifloxacin 400 mg Filmtablette"
+        },
+        "subject": {
+          "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000001",
+          "display": "Erika Mustermann"
+        },
+        "encounter": { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000002" },
+        "authoredOn": "2026-11-02T11:10:00+01:00",
+        "requester": {
+          "reference": "urn:uuid:0b6f2a1e-3c4d-4e5f-8a9b-1c2d3e4f5a02",
+          "display": "Dr. med. Anna Beispiel"
+        },
+        "reasonReference": [
+          { "reference": "urn:uuid:1a2b3c4d-0001-4000-8000-000000000003" }
+        ],
+        "note": [
+          { "text": "Penicillin allergy documented - non-beta-lactam antibiotic chosen." }
+        ],
+        "dosageInstruction": [
+          {
+            "text": "400 mg oral, einmal täglich, für 5 Tage",
+            "timing": {
+              "repeat": {
+                "boundsDuration": {
+                  "value": 5,
+                  "unit": "days",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "d"
+                },
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "route": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "26643006",
+                  "display": "Oral route"
+                }
+              ]
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 400,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "request": { "method": "PUT", "url": "MedicationRequest/medreq-001-moxifloxacin" }
+    }
+  ]
+}
