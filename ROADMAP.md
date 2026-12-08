@@ -12,10 +12,10 @@ Each phase ends with something that runs and an entry in the [learning log](docs
 
 ## Phase 1: FHIR hands-on
 
-- [ ] Run HAPI FHIR locally with `docker compose up` and load the bundles
-- [ ] Work through every request in [`queries/fhir-search.http`](queries/fhir-search.http) and note what each returns
-- [ ] Add a third patient story (e.g. a surgical stay with OPS-coded procedure, `DiagnosticReport` and `ServiceRequest`)
-- [ ] Write a small Python client that reads a patient and prints a one-page summary
+- [x] Run HAPI FHIR locally with `docker compose up` and load the bundles
+- [x] Work through every request in [`queries/fhir-search.http`](queries/fhir-search.http) and note what each returns
+- [x] Add a third patient story (e.g. a surgical stay with OPS-coded procedure, `DiagnosticReport` and `ServiceRequest`)
+- [x] Write a small Python client that reads a patient and prints a one-page summary
 
 ## Phase 2: SNOMED CT in depth
 

@@ -19,7 +19,8 @@ DataIsFire/
 ├── queries/fhir-search.http   FHIR REST/search examples, runnable in VS Code
 ├── scripts/
 │   ├── validate_bundles.py    Structural checks (no dependencies)
-│   └── load-bundles.ps1       Loads all bundles into a FHIR server
+│   ├── load-bundles.ps1       Loads all bundles into a FHIR server
+│   └── patient_summary.py     FHIR client: prints a one-page patient summary
 ├── docker-compose.yml         Local HAPI FHIR server
 └── .github/workflows/         CI: structural checks + official HL7 FHIR Validator
 ```
@@ -73,6 +74,14 @@ Then open <http://localhost:8080> to browse, or <http://localhost:8080/fhir/Pati
 ### 3. Query it
 
 Open [`queries/fhir-search.http`](queries/fhir-search.http) in VS Code with the *REST Client* extension. It has 14 example requests: read, search by SNOMED CT/ICD-10-GM/LOINC code, value thresholds, chained search, `_include`/`_revinclude`, `$everything`, history.
+
+### 4. Print a patient summary
+
+A small Python client fetches `Patient/{id}/$everything` and turns the Bundle into a readable summary: stays, diagnoses with ICD-10-GM codes, allergies, latest vital signs and lab values, procedures with OPS codes, and medication. Requires [uv](https://docs.astral.sh/uv/):
+
+```powershell
+uv run scripts/patient_summary.py pat-001
+```
 
 ## Documentation
 
