@@ -18,6 +18,7 @@ data/
 |---|---|---|---|
 | [`patient-001-community-acquired-pneumonia.json`](fhir/bundles/patient-001-community-acquired-pneumonia.json) | Erika Mustermann, *1958 | Inpatient stay, 5 days | Admission diagnosis plus a comorbidity, vital signs, lab values with reference ranges, a penicillin allergy, a chest X-ray, and an antibiotic order that takes the allergy into account |
 | [`patient-002-type-2-diabetes.json`](fhir/bundles/patient-002-type-2-diabetes.json) | Max Mustermann, *1971 | Outpatient check-up | Chronic problem list, HbA1c and fasting glucose, a BMI that is `derivedFrom` weight and height, and an ongoing medication |
+| [`patient-003-acute-appendicitis.json`](fhir/bundles/patient-003-acute-appendicitis.json) | Lisa Musterfrau, *2002 | Emergency admission and surgery | An operation coded in SNOMED CT and OPS with a surgeon as `performer`, a diagnosis that is resolved by the procedure, and an admission lab value |
 
 ## Design decisions (and why)
 

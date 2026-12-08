@@ -2,6 +2,8 @@ system,code,display,used_in,note
 http://snomed.info/sct,385093006,Community acquired pneumonia,Condition.code,Clinical finding hierarchy; maps to ICD-10-GM J18.9
 http://snomed.info/sct,38341003,Hypertensive disorder,Condition.code,Clinical finding hierarchy; maps to ICD-10-GM I10.90
 http://snomed.info/sct,44054006,Diabetes mellitus type 2,Condition.code,Clinical finding hierarchy; maps to ICD-10-GM E11.90
+http://snomed.info/sct,85189001,Acute appendicitis,Condition.code,Clinical finding hierarchy; maps to ICD-10-GM K35.8
+http://snomed.info/sct,6025007,Laparoscopic appendectomy,Procedure.code,Procedure hierarchy; maps to OPS 5-470.11
 http://snomed.info/sct,6736007,Moderate,Condition.severity,Qualifier value hierarchy
 http://snomed.info/sct,39607008,Lung structure,Condition.bodySite,Body structure hierarchy
 http://snomed.info/sct,51185008,Thoracic structure,Procedure.bodySite,Body structure hierarchy
@@ -12,6 +14,8 @@ http://snomed.info/sct,26643006,Oral route,MedicationRequest.dosageInstruction.r
 http://fhir.de/CodeSystem/bfarm/icd-10-gm,J18.9,"Pneumonie, nicht näher bezeichnet",Condition.code,German billing/statistics classification (BfArM)
 http://fhir.de/CodeSystem/bfarm/icd-10-gm,I10.90,"Essentielle Hypertonie, nicht näher bezeichnet: Ohne Angabe einer hypertensiven Krise",Condition.code,
 http://fhir.de/CodeSystem/bfarm/icd-10-gm,E11.90,"Diabetes mellitus, Typ 2: Ohne Komplikationen: Nicht als entgleist bezeichnet",Condition.code,
+http://fhir.de/CodeSystem/bfarm/icd-10-gm,K35.8,"Akute Appendizitis, nicht näher bezeichnet",Condition.code,
+http://fhir.de/CodeSystem/bfarm/ops,5-470.11,"Appendektomie: Laparoskopisch: Absetzung durch Klammern (Stapler)",Procedure.code,German procedure classification (BfArM)
 http://fhir.de/CodeSystem/bfarm/atc,J01MA14,Moxifloxacin,MedicationRequest.medicationCodeableConcept,ATC classification (German edition by BfArM)
 http://fhir.de/CodeSystem/bfarm/atc,A10BA02,Metformin,MedicationRequest.medicationCodeableConcept,
 http://loinc.org,8310-5,Body temperature,Observation.code,Vital sign

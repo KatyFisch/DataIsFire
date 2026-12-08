@@ -34,6 +34,7 @@ CLINICAL_SYSTEMS = {
     "http://snomed.info/sct",
     "http://loinc.org",
     "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+    "http://fhir.de/CodeSystem/bfarm/ops",
     "http://fhir.de/CodeSystem/bfarm/atc",
 }
 
