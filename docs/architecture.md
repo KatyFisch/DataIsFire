@@ -10,6 +10,7 @@ flowchart LR
         Q[queries/fhir-search.http]
         PY[scripts/patient_summary.py]
         TQ[queries/terminology.http]
+        FC[scripts/find_cohort.py]
     end
 
     B --> V
@@ -20,6 +21,8 @@ flowchart LR
     Q -- "REST search" --> H
     PY -- "$everything" --> H
     TQ -- "$lookup / $expand ECL" --> TX
+    FC -- "1. $expand ECL" --> TX
+    FC -- "2. search Condition by codes" --> H
 ```
 
 | Component | Why it's here |
@@ -39,4 +42,4 @@ The FHIR server stores codes but doesn't know what they mean: searching for `233
 1. Ask the terminology server to expand an ECL cohort (`<< 233604007`) into its list of codes.
 2. Search the FHIR server for Conditions with any of those codes.
 
-That's the [last step](../ROADMAP.md#last-step) of this project.
+[`scripts/find_cohort.py`](../scripts/find_cohort.py) does exactly that.

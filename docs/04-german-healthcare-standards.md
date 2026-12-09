@@ -33,8 +33,4 @@ ISiK is the set of FHIR specifications that gematik defines **for hospital infor
 - **Medikation**, **Vitalparameter**, **Terminplanung**, **Dokumentenaustausch**, **Sicherheit**
 
 For a HIS vendor, ISiK is one of the most directly relevant specifications: it defines what the system's FHIR API must offer.
-## Things to check / questions I still have (fill in)
 
-- Which ISiK stage is currently mandatory, and by when?
-- How do ISiK and the MII core data set differ for the same resource (e.g. `Condition`)?
-- …

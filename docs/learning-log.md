@@ -22,7 +22,7 @@ Template:
 - The FHIR server only matches exact codes. Finding patients by meaning needs a terminology server to expand the cohort first.
 - Different SNOMED CT releases give slightly different results (189 vs 188 pneumonia concepts), which is why a coding can carry a `version`.
 
-**Next:** Combine both: ECL cohort → list of codes → FHIR search.
+Then combined both in `find_cohort.py`: ECL cohort → list of codes from tx.fhir.org → FHIR search in HAPI. HAPI rejects 1,400 codes in one request, so they go in batches, as a `POST` to `Condition/_search`.
 
 ## 2026-12-08: FHIR hands-on
 

@@ -25,9 +25,9 @@ The goal of this project: understand how a hospital information system structure
 - [x] ECL queries for three cohorts in [`queries/snomed-ecl.md`](queries/snomed-ecl.md)
 - [x] Terminology server requests against the public tx.fhir.org in [`queries/terminology.http`](queries/terminology.http): `$lookup`, `$validate-code`, `$subsumes`, ECL cohorts via `$expand`
 
-## Last step
+### Bringing it together
 
-- [ ] **Find patients by meaning**: expand an ECL cohort on the terminology server, then search HAPI with the resulting codes. This ties the FHIR and SNOMED CT halves together.
+- [x] **Find patients by meaning** ([`find_cohort.py`](scripts/find_cohort.py)): expand an ECL cohort on the terminology server, then search HAPI with the resulting codes. "Any pneumonia" finds Erika, although her diagnosis is coded as the more specific *Community acquired pneumonia*.
 
 ## Beyond this project
 

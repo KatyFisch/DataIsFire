@@ -23,7 +23,8 @@ DataIsFire/
 ├── scripts/
 │   ├── validate_bundles.py    Structural checks (no dependencies)
 │   ├── load-bundles.ps1       Loads all bundles into a FHIR server
-│   └── patient_summary.py     FHIR client: prints a one-page patient summary
+│   ├── patient_summary.py     FHIR client: prints a one-page patient summary
+│   └── find_cohort.py         Finds patients by meaning (ECL cohort → FHIR search)
 ├── docker-compose.yml         Local HAPI FHIR server
 └── .github/workflows/         CI: structural checks + official HL7 FHIR Validator
 ```
@@ -90,6 +91,23 @@ uv run scripts/patient_summary.py pat-001
 
 [`queries/snomed-ecl.md`](queries/snomed-ecl.md) defines three patient cohorts by meaning with SNOMED CT's Expression Constraint Language, e.g. "any pneumonia" or "any finding in the lung". [`queries/terminology.http`](queries/terminology.http) sends them to HL7's public terminology server [tx.fhir.org](https://tx.fhir.org), together with code lookup, validation and subsumption ("is this a kind of pneumonia?"). No setup or licence needed.
 
+### 6. Find patients by meaning
+
+The FHIR server only matches exact codes, so searching for *Pneumonia* doesn't find a patient coded with *Community acquired pneumonia*. This script asks the terminology server for every code in an ECL cohort first, then searches HAPI for those codes:
+
+```powershell
+uv run scripts/find_cohort.py pneumonia
+```
+
+```
+Step 1: tx.fhir.org returned 188 SNOMED CT codes
+Step 2: patients in HAPI with one of these codes:
+
+Erika Mustermann (pat-001): Community acquired pneumonia
+```
+
+The other cohorts are `diabetes` and `lung`.
+
 ## Documentation
 
 | | |
@@ -100,14 +118,14 @@ uv run scripts/patient_summary.py pat-001
 | [04 · The German context](docs/04-german-healthcare-standards.md) | BfArM, gematik, KBV, MII, ISiK and the German code systems |
 | [Architecture](docs/architecture.md) | How the pieces fit together |
 | [Learning log](docs/learning-log.md) | What I did and learned, session by session |
-| [Roadmap](ROADMAP.md) | What's done, the last step, and ideas beyond this project |
+| [Roadmap](ROADMAP.md) | What's done, and ideas beyond this project |
 
 ## Status
 
 1. ✅ **Foundation**: sample data, validation, docs
 2. ✅ **FHIR hands-on**: local server, search, third patient, Python client
 3. ✅ **SNOMED CT**: browser, ECL cohorts, terminology server requests
-4. ⏳ **Last step**: find patients by meaning (ECL cohort → FHIR search)
+4. ✅ **Bringing it together**: find patients by meaning (ECL cohort → FHIR search)
 
 ## Disclaimer
 
