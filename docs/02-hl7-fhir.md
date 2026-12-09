@@ -89,8 +89,5 @@ Operations: `$validate-code`, `$lookup`, `$expand`, `$subsumes`, `$translate`.
 | Typical use | Messages inside the hospital (ADT, orders, results) | Discharge letters, documents | APIs, apps, cross-organisation exchange, national programmes |
 | Still relevant? | Very: most hospital interfaces still run on it | Shrinking | Growing fast |
 
-In practice a modern hospital system has to speak **both** v2 (to existing devices and subsystems) and FHIR. Mapping v2 → FHIR is a roadmap item for this repo.
+In practice a modern hospital system has to speak **both** v2 (to existing devices and subsystems) and FHIR.
 
-## Things that confused me at first (fill in)
-
-- …

@@ -27,8 +27,7 @@ data/
 - **`urn:uuid:` references inside the Bundle**: resources point to each other by their `fullUrl`. The server rewrites these to real ids when it processes the transaction. This is how FHIR links resources that don't exist on the server yet.
 - **Dual coding of diagnoses**: every `Condition.code` has a SNOMED CT coding (clinical meaning, for documentation and decision support) *and* an ICD-10-GM coding (needed in Germany for billing/DRG and statistics). One `CodeableConcept`, two `Coding`s.
 - **German `text`, English `display`**: `display` must match the code system's official term, so it stays English for SNOMED CT and LOINC. The German wording a clinician would see goes into `CodeableConcept.text`.
-- **Medications coded with ATC**: ATC is the classification BfArM maintains for Germany and needs no extra licence. SNOMED CT medication coding is a later roadmap item.
-- **UCUM units everywhere**: `valueQuantity.system = http://unitsofmeasure.org` with machine-readable codes like `mm[Hg]` or `10*3/uL`; the human-readable form goes into `unit`.
+- **Medications coded with ATC**: ATC is the classification BfArM maintains for Germany and needs no extra licence.- **UCUM units everywhere**: `valueQuantity.system = http://unitsofmeasure.org` with machine-readable codes like `mm[Hg]` or `10*3/uL`; the human-readable form goes into `unit`.
 
 ## Adding a new patient
 

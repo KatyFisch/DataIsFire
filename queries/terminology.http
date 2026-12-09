@@ -1,0 +1,45 @@
+# SNOMED CT terminology requests (FHIR terminology API).
+#
+# Runs against tx.fhir.org, HL7's public test terminology server. It already
+# has SNOMED CT loaded, so no local server or licence is needed. A hospital
+# system would ask its own terminology server (e.g. Snowstorm) the same way.
+#
+# Run with the VS Code "REST Client" extension, like fhir-search.http.
+
+@tx = https://tx.fhir.org/r4
+@accept = application/fhir+json
+
+### 1. Look up one concept: display, designations (synonyms), parents
+# Answers: "what does 44054006 mean?"
+GET {{tx}}/CodeSystem/$lookup?system=http://snomed.info/sct&code=44054006
+Accept: {{accept}}
+
+### 2. Validate a code and its display text
+# Our data says "Diabetes mellitus type 2" - is that an accepted term?
+GET {{tx}}/CodeSystem/$validate-code?url=http://snomed.info/sct&code=44054006&display=Diabetes mellitus type 2
+Accept: {{accept}}
+
+### 3. Is Erika's diagnosis a kind of pneumonia? (subsumption)
+# codeA = the broader concept, codeB = the one we have. Outcome: "subsumes".GET {{tx}}/CodeSystem/$subsumes?system=http://snomed.info/sct&codeA=233604007&codeB=385093006
+Accept: {{accept}}
+
+### 4. Cohort 1 as a value set: every kind of pneumonia
+# ECL:  << 233604007 |Pneumonia|
+# The ECL sits inside an "implicit value set" URL, which has to be URL-encoded:
+#   http://snomed.info/sct?fhir_vs=ecl/<< 233604007
+GET {{tx}}/ValueSet/$expand?url=http%3A%2F%2Fsnomed.info%2Fsct%3Ffhir_vs%3Decl%2F%3C%3C%20233604007&count=20
+Accept: {{accept}}
+
+### 5. Cohort 2: any diabetes except type 1
+# ECL:  << 73211009 |Diabetes mellitus| MINUS << 46635009 |Diabetes mellitus type 1|
+GET {{tx}}/ValueSet/$expand?url=http%3A%2F%2Fsnomed.info%2Fsct%3Ffhir_vs%3Decl%2F%3C%3C%2073211009%20MINUS%20%3C%3C%2046635009&count=20
+Accept: {{accept}}
+
+### 6. Cohort 3: findings in the lung
+# ECL:  << 404684003 |Clinical finding| : 363698007 |Finding site| = << 39607008 |Lung structure|
+GET {{tx}}/ValueSet/$expand?url=http%3A%2F%2Fsnomed.info%2Fsct%3Ffhir_vs%3Decl%2F%3C%3C%20404684003%20%3A%20363698007%20%3D%20%3C%3C%2039607008&count=20
+Accept: {{accept}}
+
+### 7. Search inside a value set by text: lung findings containing "abscess"
+GET {{tx}}/ValueSet/$expand?url=http%3A%2F%2Fsnomed.info%2Fsct%3Ffhir_vs%3Decl%2F%3C%3C%20404684003%20%3A%20363698007%20%3D%20%3C%3C%2039607008&filter=abscess&count=20
+Accept: {{accept}}

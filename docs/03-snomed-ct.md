@@ -67,7 +67,7 @@ ECL is the query language for SNOMED CT. You use it to define ValueSets and to q
 | `<< 404684003 \|Clinical finding\| : 363698007 \|Finding site\| = << 39607008 \|Lung structure\|` | every finding located in the lung or a part of it |
 | `<< 73211009 \|Diabetes mellitus\| MINUS << 46635009 \|Diabetes mellitus type 1\|` | every diabetes except type 1 |
 
-You can try ECL in the SNOMED International browser, or later against a local Snowstorm server (see [roadmap](../ROADMAP.md)).
+You can try ECL in the SNOMED International browser, or through a terminology server's API (see [`queries/terminology.http`](../queries/terminology.http)).
 
 ## Post-coordination (advanced)
 
@@ -85,6 +85,3 @@ Powerful, but few systems support storing and querying such expressions yet. Kno
 - SNOMED CT is **not** free for everyone everywhere. In Germany, use is covered by the national licence via BfArM (registration required).
 - Using individual codes in example data like this repository is fine. **Do not commit the SNOMED CT release files** (RF2) to a public repository. The [`.gitignore`](../.gitignore) excludes `terminology-releases/` for that reason.
 
-## Things that confused me at first (fill in)
-
-- …

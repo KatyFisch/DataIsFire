@@ -16,7 +16,10 @@ DataIsFire/
 │   ├── fhir/bundles/          Synthetic patients as FHIR R4 transaction Bundles
 │   └── terminology/           Every code used, with its system and purpose
 ├── docs/                      Primers, architecture and learning log
-├── queries/fhir-search.http   FHIR REST/search examples, runnable in VS Code
+├── queries/
+│   ├── fhir-search.http       FHIR REST/search examples, runnable in VS Code
+│   ├── snomed-ecl.md          SNOMED CT cohort queries (ECL)
+│   └── terminology.http       Terminology server requests ($lookup, $expand, ...)
 ├── scripts/
 │   ├── validate_bundles.py    Structural checks (no dependencies)
 │   ├── load-bundles.ps1       Loads all bundles into a FHIR server
@@ -27,15 +30,15 @@ DataIsFire/
 
 ## The sample data
 
-Two patient stories at the fictional *Klinikum Musterstadt*. Each bundle tells a small clinical story end to end:
+Three patient stories at the fictional *Klinikum Musterstadt*. Each bundle tells a small clinical story end to end:
 
-| | Patient 001 | Patient 002 |
-|---|---|---|
-| Setting | Inpatient, 5 days | Outpatient check-up |
-| Diagnoses | Community-acquired pneumonia, hypertension | Type 2 diabetes, hypertension |
-| Observations | Temperature, heart rate, respiratory rate, SpO₂, blood pressure, CRP, leukocytes | HbA1c, fasting glucose, weight, height, BMI, blood pressure |
-| Other | Penicillin allergy → non-beta-lactam antibiotic, chest X-ray | Metformin |
-| Resources | 16 | 13 |
+| | Patient 001 | Patient 002 | Patient 003 |
+|---|---|---|---|
+| Setting | Inpatient, 5 days | Outpatient check-up | Inpatient, 3 days (surgical) |
+| Diagnoses | Community-acquired pneumonia, hypertension | Type 2 diabetes, hypertension | Acute appendicitis |
+| Observations | Temperature, heart rate, respiratory rate, SpO₂, blood pressure, CRP, leukocytes | HbA1c, fasting glucose, weight, height, BMI, blood pressure | Leukocytes |
+| Other | Penicillin allergy → non-beta-lactam antibiotic, chest X-ray | Metformin | Laparoscopic appendectomy, coded with SNOMED CT and OPS |
+| Resources | 16 | 13 | 7 |
 
 Things to look at:
 
@@ -83,6 +86,10 @@ A small Python client fetches `Patient/{id}/$everything` and turns the Bundle in
 uv run scripts/patient_summary.py pat-001
 ```
 
+### 5. Ask a terminology server
+
+[`queries/snomed-ecl.md`](queries/snomed-ecl.md) defines three patient cohorts by meaning with SNOMED CT's Expression Constraint Language, e.g. "any pneumonia" or "any finding in the lung". [`queries/terminology.http`](queries/terminology.http) sends them to HL7's public terminology server [tx.fhir.org](https://tx.fhir.org), together with code lookup, validation and subsumption ("is this a kind of pneumonia?"). No setup or licence needed.
+
 ## Documentation
 
 | | |
@@ -91,18 +98,16 @@ uv run scripts/patient_summary.py pat-001
 | [02 · HL7 FHIR](docs/02-hl7-fhir.md) | Resources, references, data types, REST, search, profiles, FHIR vs HL7 v2 |
 | [03 · SNOMED CT](docs/03-snomed-ct.md) | Concepts, descriptions, relationships, hierarchies, subsumption, ECL, licensing |
 | [04 · The German context](docs/04-german-healthcare-standards.md) | BfArM, gematik, KBV, MII, ISiK and the German code systems |
-| [Architecture](docs/architecture.md) | Current and planned setup |
+| [Architecture](docs/architecture.md) | How the pieces fit together |
 | [Learning log](docs/learning-log.md) | What I did and learned, session by session |
-| [Roadmap](ROADMAP.md) | What comes next |
+| [Roadmap](ROADMAP.md) | What's done, the last step, and ideas beyond this project |
 
-## Roadmap (short)
+## Status
 
 1. ✅ **Foundation**: sample data, validation, docs
-2. **FHIR hands-on**: local server, search, Python client
-3. **SNOMED CT in depth**: ECL, ValueSets, Snowstorm terminology server, SNOMED CT → ICD-10-GM `ConceptMap`
-4. **German profiles**: validate against ISiK Basismodul and the MII core data set
-5. **HL7 v2 → FHIR**: map ADT and ORU messages to FHIR resources
-6. **Using the data**: flattening, data-quality checks, a small dashboard
+2. ✅ **FHIR hands-on**: local server, search, third patient, Python client
+3. ✅ **SNOMED CT**: browser, ECL cohorts, terminology server requests
+4. ⏳ **Last step**: find patients by meaning (ECL cohort → FHIR search)
 
 ## Disclaimer
 

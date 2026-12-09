@@ -1,6 +1,4 @@
-# Architecture: current and planned
-
-## Today
+# Architecture
 
 ```mermaid
 flowchart LR
@@ -10,6 +8,8 @@ flowchart LR
         V[scripts/validate_bundles.py]
         L[scripts/load-bundles.ps1]
         Q[queries/fhir-search.http]
+        PY[scripts/patient_summary.py]
+        TQ[queries/terminology.http]
     end
 
     B --> V
@@ -18,6 +18,8 @@ flowchart LR
     HV -- "checks codes" --> TX[(tx.fhir.org<br/>terminology server)]
     B --> L -- "POST transaction" --> H[(HAPI FHIR server<br/>docker compose)]
     Q -- "REST search" --> H
+    PY -- "$everything" --> H
+    TQ -- "$lookup / $expand ECL" --> TX
 ```
 
 | Component | Why it's here |
@@ -26,20 +28,15 @@ flowchart LR
 | **`validate_bundles.py`** | Fast, no-dependency check for the mistakes that are easy to make by hand (dangling references, undocumented codes). |
 | **HL7 FHIR Validator in CI** | The authoritative check: R4 conformance, cardinalities, invariants, and whether every SNOMED CT / LOINC code exists with the right display. |
 | **HAPI FHIR in Docker** | A real FHIR server to load data into and query, the same way an application would. |
-| **`.http` query collection** | Learn the REST API and search syntax hands-on. |
+| **`.http` query collections** | Learn the FHIR REST API, search syntax and terminology operations hands-on. |
+| **`patient_summary.py`** | A minimal FHIR client: one `$everything` call, turned into a readable patient summary. |
+| **tx.fhir.org** | HL7's public terminology server. It knows the whole SNOMED CT hierarchy, so it can answer "is this a kind of pneumonia?" and turn an ECL query into a list of codes. A hospital system would run its own (e.g. Snowstorm). |
 
-## Planned
+## How the two halves meet
 
-```mermaid
-flowchart LR
-    V2[HL7 v2 ADT / ORU<br/>sample messages] -- "mapping" --> CONV[v2 → FHIR converter]
-    CONV --> H[(HAPI FHIR server)]
-    B[FHIR Bundles] --> H
-    H -- "ValueSet / $expand<br/>code:below" --> SN[(Snowstorm<br/>SNOMED CT terminology server)]
-    H --> PY[Python client<br/>fhir.resources / requests]
-    PY --> AN[Analysis notebooks<br/>cohorts via ECL, data quality]
-    PY --> FL[Flatten to tables<br/>SQL-on-FHIR ViewDefinitions]
-    B -. "validate against" .-> IG[ISiK / MII profiles]
-```
+The FHIR server stores codes but doesn't know what they mean: searching for `233604007 |Pneumonia|` doesn't find Erika's `385093006 |Community acquired pneumonia|`. The terminology server knows the meaning. Finding patients by meaning therefore takes two steps:
 
-See [ROADMAP.md](../ROADMAP.md) for the order these will be built in.
+1. Ask the terminology server to expand an ECL cohort (`<< 233604007`) into its list of codes.
+2. Search the FHIR server for Conditions with any of those codes.
+
+That's the [last step](../ROADMAP.md#last-step) of this project.

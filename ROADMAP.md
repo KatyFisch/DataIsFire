@@ -1,44 +1,39 @@
 # Roadmap
 
-Each phase ends with something that runs and an entry in the [learning log](docs/learning-log.md).
+The goal of this project: understand how a hospital information system structures, codes and exchanges clinical data, by building a small but complete example with HL7 FHIR and SNOMED CT.
 
-## Phase 0: Foundation ✅
+## Done ✅
+
+### Foundation
 
 - [x] Repository structure, README, licence
-- [x] Two synthetic patient stories as FHIR R4 transaction Bundles
+- [x] Three synthetic patient stories as FHIR R4 transaction Bundles (pneumonia, type 2 diabetes, appendicitis with surgery)
 - [x] Every code documented in [`concepts-used.csv`](data/terminology/concepts-used.csv)
 - [x] Structural validation script and CI with the official HL7 FHIR Validator
 - [x] Primers: [EHR & hospital IT](docs/01-ehr-and-hospital-it.md), [FHIR](docs/02-hl7-fhir.md), [SNOMED CT](docs/03-snomed-ct.md), [German context](docs/04-german-healthcare-standards.md)
 
-## Phase 1: FHIR hands-on
+### FHIR hands-on
 
-- [x] Run HAPI FHIR locally with `docker compose up` and load the bundles
-- [x] Work through every request in [`queries/fhir-search.http`](queries/fhir-search.http) and note what each returns
-- [x] Add a third patient story (e.g. a surgical stay with OPS-coded procedure, `DiagnosticReport` and `ServiceRequest`)
-- [x] Write a small Python client that reads a patient and prints a one-page summary
+- [x] Run HAPI FHIR locally with Docker and load the bundles
+- [x] Work through every request in [`queries/fhir-search.http`](queries/fhir-search.http): token, date, quantity and chained search, `_include`/`_revinclude`, `$everything`
+- [x] Write a third patient by hand: inpatient surgical stay with an OPS-coded procedure
+- [x] Python client that reads a patient and prints a one-page summary ([`patient_summary.py`](scripts/patient_summary.py))
 
-## Phase 2: SNOMED CT in depth
+### SNOMED CT
 
-- [ ] Explore each concept used here in the SNOMED CT browser: parents, attributes, synonyms
-- [ ] Write ECL queries for the cohorts "any pneumonia", "any diabetes except type 1", "findings in the lung"
-- [ ] Run a local **Snowstorm** terminology server (needs a BfArM licence for the release files) and connect it to HAPI so that `code:below` works
-- [ ] Define a `ValueSet` with an ECL filter and use `$expand` / `$validate-code`
-- [ ] Build a `ConceptMap` SNOMED CT → ICD-10-GM for the diagnoses in the sample data and use `$translate`
+- [x] Explore the concepts used here in the SNOMED CT browser: parents, attributes, synonyms
+- [x] ECL queries for three cohorts in [`queries/snomed-ecl.md`](queries/snomed-ecl.md)
+- [x] Terminology server requests against the public tx.fhir.org in [`queries/terminology.http`](queries/terminology.http): `$lookup`, `$validate-code`, `$subsumes`, ECL cohorts via `$expand`
 
-## Phase 3: The German profiles
+## Last step
 
-- [ ] Add `meta.profile` for the **ISiK Basismodul** to Patient, Encounter and Condition, and make the bundles validate
-- [ ] Compare the ISiK and MII core data set profiles for `Condition`, and document the differences
-- [ ] Add a statutory-insurance `Coverage` and the German base profile identifier slices
+- [ ] **Find patients by meaning**: expand an ECL cohort on the terminology server, then search HAPI with the resulting codes. This ties the FHIR and SNOMED CT halves together.
 
-## Phase 4: HL7 v2 → FHIR
+## Beyond this project
 
-- [ ] Write sample HL7 v2 messages (ADT^A01 admission, ORU^R01 lab result) for patient-001
-- [ ] Map them to FHIR (`PID` → `Patient`, `PV1` → `Encounter`, `OBX` → `Observation`) in Python
-- [ ] Check the result against the hand-written bundle
+Ideas I'd pick up in a real setting, deliberately left out here:
 
-## Phase 5: Using the data
-
-- [ ] Flatten Observations into a table (SQL-on-FHIR `ViewDefinition` or pandas)
-- [ ] A simple data-quality report: missing codes, unit mismatches, implausible values
-- [ ] A small dashboard or notebook: vital-sign trend for one encounter
+- **German profiles**: validate the data against the ISiK Basismodul and the MII core data set
+- **HL7 v2 → FHIR**: map ADT and ORU messages to FHIR resources
+- **SNOMED CT → ICD-10-GM**: a `ConceptMap` and `$translate`
+- **Analytics**: flatten resources into tables (SQL-on-FHIR) and check data quality
